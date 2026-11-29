@@ -42,6 +42,7 @@ test('follow mode opens an HTML file that a Bash command writes', async ($, on) 
   })
 
   await $.tool.call({ tool: 'Bash', command: 'python3 build/build_results.py' })
+  await clock.settle()
   expect(opened).toEqual(['files'])
 })
 
@@ -53,5 +54,6 @@ test('a Bash command that writes no HTML leaves the pane alone', async ($, on) =
   on('tool.call', { tool: 'Bash' }, async () => ({ result: { stdout: '', stderr: '' } }))
 
   await $.tool.call({ tool: 'Bash', command: 'ls build' })
+  await clock.settle()
   expect(opened).toEqual([])
 })

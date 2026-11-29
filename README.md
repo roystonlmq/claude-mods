@@ -12,7 +12,7 @@ Each plugin is a function-hooks mod: a `hooks/register.tsx` module that Claude C
 
 ## Install
 
-Needs Claude Code 2.1.275 or later. This repository is private, so you need GitHub access to it and `gh` (or git) signed in on your machine.
+Needs Claude Code 2.1.275 or later. This repository is public, so you can install from it without signing in.
 
 At the prompt of a terminal session:
 
