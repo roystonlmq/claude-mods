@@ -1,0 +1,10 @@
+{
+  "name": "deck-browser",
+  "version": "0.1.2",
+  "description": "A file tree pane that shows HTML decks as slide images and marks files Claude touched",
+  "author": {
+    "name": "roystonlmq"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

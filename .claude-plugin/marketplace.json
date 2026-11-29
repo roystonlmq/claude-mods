@@ -18,6 +18,11 @@
       "name": "quote-reply",
       "source": "./quote-reply",
       "description": "WhatsApp-style Reply under each Claude message, and Reply to selection in the desktop right-click menu"
+    },
+    {
+      "name": "deck-browser",
+      "source": "./deck-browser",
+      "description": "A Files pane that shows HTML decks and reports as slide images, follows the files Claude writes, and marks what it touched"
     }
   ]
 }
