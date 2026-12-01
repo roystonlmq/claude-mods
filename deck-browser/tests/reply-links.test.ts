@@ -9,7 +9,27 @@ const EXISTING = new Set([PAGE, SCRATCH])
 type Harness = Parameters<TestBody>
 type Surface = 'terminal' | 'desktop'
 
-async function mountReply([$, on]: Harness, surface: Surface, text: string, opened: string[] = []) {
+type Drawing = (text: string) => unknown
+
+const engineMarkdown: Drawing = text => ({ type: 'Box', props: {}, children: [{ type: 'Markdown', props: { text } }] })
+
+const otherModsRow: Drawing = text => ({
+  type: 'Box',
+  props: { flexDirection: 'column' },
+  children: [
+    { type: 'Text', props: { color: 'magenta' }, children: [text] },
+    { type: 'Box', props: { key: 'ask-card', borderStyle: 'round' }, children: [{ type: 'Text', props: {}, children: ['card'] }] },
+    { type: 'Box', props: { key: 'reply' }, children: [{ type: 'Text', props: {}, children: ['Reply'] }] },
+  ],
+})
+
+async function mountReply(
+  [$, on]: Harness,
+  surface: Surface,
+  text: string,
+  opened: string[] = [],
+  beneath: Drawing = engineMarkdown,
+) {
   mock.env(on, { HOME: '/home' })
   on('session.cwd', async () => ({ value: CWD }))
   on('fs.exists', async (_$, e) => ({ value: EXISTING.has(e.path) }))
@@ -19,8 +39,7 @@ async function mountReply([$, on]: Harness, surface: Surface, text: string, open
     return { value: { isPlaced: true } }
   })
   on('process.run', async () => ({ value: { exitCode: 1, stdout: '', stderr: 'no renderer in tests', isStdoutTruncated: false, isStderrTruncated: false } }))
-  on('ui.render', { component: 'AssistantMessage' }, async (_$, e) =>
-    ({ type: 'Box', props: {}, children: [{ type: 'Markdown', props: { text: e.props.text } }] }) as never)
+  on('ui.render', { component: 'AssistantMessage' }, async (_$, e) => beneath(e.props.text) as never)
 
   return $.ui.mount({
     plugin: 'deck-browser',
@@ -86,5 +105,12 @@ for (const surface of ['terminal', 'desktop'] as const) {
     const drawn = await drawnText(await mountReply(harness, surface, text))
     expect(drawn).toContain('[/tmp/x.json](file:///tmp/x.json)')
     expect(drawn).toContain('rm /tmp/x.json\\n')
+  })
+
+  test(`a reply other mods drew keeps their drawing when it names a file (${surface})`, async (...harness) => {
+    const ui = await mountReply(harness, surface, 'The page is docs/results-2026-10-10.html.', [], otherModsRow)
+    expect(JSON.stringify(await ui.find({ key: 'ask-card' } as never))).toContain('card')
+    expect(JSON.stringify(await ui.find({ key: 'reply' } as never))).toContain('Reply')
+    expect(await ui.find({ key: 'reply-links' } as never).catch(() => undefined)).toBeUndefined()
   })
 }

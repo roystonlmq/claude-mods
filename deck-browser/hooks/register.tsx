@@ -441,10 +441,7 @@ export const register: Register = on => {
       return children ? ({ ...node, children: children.map(swap) } as RenderNode) : node
     }
     const tree = Array.isArray(drawn) ? drawn.map(swap) : drawn && swap(drawn as RenderNode)
-    if (swapped) return tree as typeof drawn
-    return (
-      <Markdown key="reply-links" text={found.linked} onLinkPress={press} pressableLinks={[...found.hrefs.keys()]} />
-    )
+    return (swapped ? tree : drawn) as typeof drawn
   }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
