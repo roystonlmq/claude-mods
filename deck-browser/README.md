@@ -6,7 +6,7 @@ Adds a Files pane to the terminal that shows HTML decks and reports as slide ima
 - Claude can call the `show_html` tool to put a page it just wrote in front of you.
 - Follow mode opens each HTML file Claude writes and refreshes it after edits. Files Claude touched are marked in the folder list.
 - Decks are shown slide by slide, other pages as full-page strips. Press `m` to switch mode, `r` to reload, `b` to go back, `u` to go up, `o` to open on your computer and `d` to show in Finder.
-- File paths in Claude's replies become links that open in the pane. Paths inside code are left alone.
+- File paths in Claude's replies become links that open in the pane. Paths inside code are left alone. When another mod draws the reply itself (reply-colors, readable-output, quote-reply), its drawing is kept and the paths are not made clickable.
 - A "Files" button sits above the prompt to open and close the pane.
 
 ## Install
