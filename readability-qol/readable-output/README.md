@@ -2,10 +2,11 @@
 
 Makes Claude's replies easy to read, and its asks easy to answer, in the terminal and on the phone.
 
-The Readable output style (`output-styles/readable.md`) tells Claude two things, in about 300 words. It is the one place this text lives. An output style is part of the instructions sent with every request, so the format holds in long sessions, where SessionStart context drifts out of reach:
+The Readable output style (`output-styles/readable.md`) tells Claude three things, in about 400 words. It is the one place this text lives. An output style is part of the instructions sent with every request, so the format holds in long sessions, where SessionStart context drifts out of reach:
 
 - **Most replies are prose.** A short lead line, then a bold label or small heading per topic, short paragraphs with a blank line between each, and key facts (numbers, dates, names, outcomes, risks) in bold, so reply-colors can colour them.
-- **Each ask goes in a fenced `ask` block.** Only when a reply asks the user to decide something. The first line is a plain-word title, then labelled parts: a type, a recommendation, "Yes means" and "No means", the parts for that type, and a Ref line for code names.
+- **Do first, ask rarely.** Reversible work that serves the goal is done and reported in prose, with no card. Starting a worker, running tests, drafting, staging, restoring and disabling are not asks. An ask is only for deleting data, going live or customer-facing, messaging someone outside the team, spending beyond an agreed cap, or a genuinely unclear goal. For an unclear goal Claude asks one goal-alignment question with a recommendation and keeps doing the work that does not depend on the answer.
+- **Each ask goes in a fenced `ask` block.** Only when the do-first rule calls for one. The first line is a plain-word title, then labelled parts: a type, a recommendation, "Yes means" and "No means", the parts for that type, and a Ref line for code names.
 
 | Ask type | Parts |
 | --- | --- |
@@ -13,7 +14,7 @@ The Readable output style (`output-styles/readable.md`) tells Claude two things,
 | Delete | What goes. Whether it can be restored, and for how long. What breaks if it should not have gone. |
 | Code change (merge) | What behaviour changes. Test results. What is still open. |
 | Message someone | Who it goes to. The exact draft. Why now. |
-| Spend or start a worker | Expected cost. What it delivers. When. |
+| Spend beyond an agreed cap | Expected cost. What it delivers. When. |
 | Choice | Each option's outcome, with a concrete example. |
 | Decision | The common parts are enough. |
 
